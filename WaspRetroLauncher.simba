@@ -3,11 +3,18 @@
   A launcher that downloads the SRL-T and WaspLib from github.
 }
 
+
+
+{
+  In the event you need/want to use a different github to locate the WaspLib and SRL-T files
+  you'll need to change the strings below to the new link. Ensure it's master.zip, not main.zip.
+}
 var
   srlT_GithubLink:string := "https://github.com/SimonK4/SRL-T/archive/refs/heads/master.zip";
   waspLib_GithubLink:string := "https://github.com/SimonK4/WaspLib/archive/refs/heads/master.zip";
   runeliteID:int32:= 696969;
   runeliteName:string:= "WaspRetro";
+  githubLink: string = "https://discord.gg/fGzFpAkmk";
 
 type
   usefulData = record
@@ -22,7 +29,7 @@ type
     rawFilesLoc, filteredNames:TStringArray;
 
     ButtonData : record
-      srltButton, wasplibButton, waspProfile, launchRunelite,
+      srltButton, wasplibButton, waspProfile, openDiscord,
       settingsSearcher, refreshScripts, launchScript: TButton;
 
       srltTime, waspLibTime:int64;
@@ -1302,7 +1309,7 @@ begin
     if not DeleteFile(runeliteFolder + name + '-' + ToStr(id) + '.properties') then
       TerminateScript();
 
-  WriteFileContents(runeliteFolder + name + '-' + ToStr(id) + '.properties', GetProfileFileString(), False);
+  result := WriteFileContents(runeliteFolder + name + '-' + ToStr(id) + '.properties', GetProfileFileString(), False);
 end;
 
 procedure addProfileToFile(id:int32; name:String);
@@ -1379,7 +1386,7 @@ begin
   tmp.Free();
 end;
 
-function hasIncludesFolder: boolean;
+procedure hasIncludesFolder();
 begin
   if not DirectoryExists(appPath + "Includes") then
     if not CreateDirectory(appPath + "Includes") then
@@ -1402,7 +1409,7 @@ begin
   result:= deleteFile(appPath+str);
 end;
 
-procedure TRetroForm.downloadSRLT(Sender: TObject);
+procedure TRetroForm.downloadSRLT({$H-}Sender: TObject{$H-});
 begin
   self.ButtonData.srltButton.setEnabled(False);
   theForm.InstallSRLTDeadline := UnixTime+120;
@@ -1434,12 +1441,9 @@ begin
   self.ButtonData.waspProfile.setEnabled(false);
 end;
 
-procedure TRetroForm.launchRuneliteEXE(Sender: TObject);
-var
-  str:string := directorySeparator;
+procedure TRetroForm.openDiscordWebpage({$H-}Sender: TObject{$H-});
 begin
-  addRLSTuff(runeliteID,runeliteName);
-  runcommand("C:"+str+"Program Files"+str+"Jagex Launcher"+str+"JagexLauncher.exe", []);
+  OpenWebPage(githubLink);
 end;
 
 procedure tRetroform.getData();
@@ -1596,6 +1600,7 @@ end;
 procedure tRetroForm.onClickLaunchScript(Sender:TObject);
 begin
   if self.theList.getItemIndex = -1 then exit;
+  addRLSTuff(runeliteID,runeliteName);
   SimbaOpenInTab(self.rawFilesLoc[self.theList.getItemIndex]);
 end;
 
@@ -1638,12 +1643,25 @@ end;
 
 procedure tRetroForm.setButtons();
 begin
+  self.ButtonData.openDiscord.Init(nil);
+  self.ButtonData.openDiscord.setParent(self.Form);
+  self.ButtonData.openDiscord.setCaption("Open Discord!");
+  self.ButtonData.openDiscord.SetBounds(
+    Round((self.compData.monitorWidthForm*0.50)/(Round(self.compData.DPI/100))),
+    Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100))),
+    round((self.compData.monitorWidthForm*0.48)/(Round(self.compData.DPI/100))),
+    Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100)))
+    );
+  self.ButtonData.openDiscord.getFont().setSize(Round((self.compData.monitorWidthForm*0.15)/(Round(self.compData.DPI/20))));
+  self.ButtonData.openDiscord.setOnClick(@openDiscordWebpage);
+
+
   self.ButtonData.SRLTButton.Init(nil);
   self.ButtonData.SRLTButton.setParent(self.Form);
   self.ButtonData.SRLTButton.setCaption("SRL-T Download");
   self.ButtonData.SRLTButton.SetBounds(
     Round((self.compData.monitorWidthForm*0.50)/(Round(self.compData.DPI/100))),
-    Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100))),
+    Round((self.compData.monitorHeightForm*0.25)/(Round(self.compData.DPI/100))),
     round((self.compData.monitorWidthForm*0.48)/(Round(self.compData.DPI/100))),
     Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100)))
     );
@@ -1655,7 +1673,7 @@ begin
   self.ButtonData.wasplibbutton.setCaption("WaspLib Download");
   self.ButtonData.wasplibbutton.SetBounds(
     Round((self.compData.monitorWidthForm*0.50)/(Round(self.compData.DPI/100))),
-    Round((self.compData.monitorHeightForm*0.25)/(Round(self.compData.DPI/100))),
+    Round((self.compData.monitorHeightForm*0.40)/(Round(self.compData.DPI/100))),
     round((self.compData.monitorWidthForm*0.48)/(Round(self.compData.DPI/100))),
     Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100)))
     );
@@ -1667,24 +1685,12 @@ begin
   self.ButtonData.waspProfile.setCaption("Install Wasp Profile");
   self.ButtonData.waspProfile.SetBounds(
     Round((self.compData.monitorWidthForm*0.50)/(Round(self.compData.DPI/100))),
-    Round((self.compData.monitorHeightForm*0.40)/(Round(self.compData.DPI/100))),
+    Round((self.compData.monitorHeightForm*0.55)/(Round(self.compData.DPI/100))),
     round((self.compData.monitorWidthForm*0.48)/(Round(self.compData.DPI/100))),
     Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100)))
     );
   self.ButtonData.waspProfile.getFont().setSize(Round((self.compData.monitorWidthForm*0.15)/(Round(self.compData.DPI/20))));
   self.ButtonData.waspProfile.setOnClick(@installRuneliteProfile);
-
-  self.ButtonData.launchRunelite.Init(nil);
-  self.ButtonData.launchRunelite.setParent(self.Form);
-  self.ButtonData.launchRunelite.setCaption("Jagex Launcher!");
-  self.ButtonData.launchRunelite.SetBounds(
-    Round((self.compData.monitorWidthForm*0.50)/(Round(self.compData.DPI/100))),
-    Round((self.compData.monitorHeightForm*0.55)/(Round(self.compData.DPI/100))),
-    round((self.compData.monitorWidthForm*0.48)/(Round(self.compData.DPI/100))),
-    Round((self.compData.monitorHeightForm*0.10)/(Round(self.compData.DPI/100)))
-    );
-  self.ButtonData.launchRunelite.getFont().setSize(Round((self.compData.monitorWidthForm*0.15)/(Round(self.compData.DPI/20))));
-  self.ButtonData.launchRunelite.setOnClick(@launchRuneliteEXE);
 
   self.ButtonData.settingsSearcher.Init(nil);
   self.ButtonData.settingsSearcher.setParent(self.form);
@@ -1700,7 +1706,7 @@ begin
 
   self.ButtonData.refreshScripts.Init(nil);
   self.ButtonData.refreshScripts.setParent(self.form);
-  self.ButtonData.refreshScripts.setCaption("Find scripts!");
+  self.ButtonData.refreshScripts.setCaption("Refresh scripts!");
   self.ButtonData.refreshScripts.SetBounds(
     Round((self.compData.monitorWidthForm*0.5)/(Round(self.compData.DPI/100))),
     Round((self.compData.monitorHeightForm*0.85)/(Round(self.compData.DPI/100))),
