@@ -14,7 +14,7 @@ var
   waspLib_GithubLink:string := "https://github.com/SimonK4/WaspLib/archive/refs/heads/master.zip";
   runeliteID:int32:= 696969;
   runeliteName:string:= "WaspRetro";
-  githubLink: string = "https://discord.gg/fGzFpAkmk";
+  githubLink: string = "https://discord.gg/Nw2qdDvbfg";
 
 type
   usefulData = record
