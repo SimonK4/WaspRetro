@@ -14,7 +14,7 @@ Click the **wrench icon** on the right side of RuneLite to open the Plugins tab.
 
 ## Step 3: Select the WaspRetro profile
 
-Make sure **WaspRetro** is selected. If you had to select it manually, restart RuneLite.
+Make sure **WaspRetro** is selected. If you had to select it manually, restart RuneLite. If you do not see the WaspRetro profile then you need to install it using the WaspRetroLauncher.
 
 ![WaspRetro profile indicated by a red arrow](../github_images/runelite-waspretro-profile.png)
 
