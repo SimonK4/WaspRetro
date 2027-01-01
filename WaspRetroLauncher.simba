@@ -1,11 +1,6 @@
 
 {
   A launcher that downloads the SRL-T and WaspLib from github.
-}
-
-
-
-{
   In the event you need/want to use a different github to locate the WaspLib and SRL-T files
   you'll need to change the strings below to the new link. Ensure it's master.zip, not main.zip.
 }
