@@ -1,5 +1,7 @@
 # 🐝 WaspRetro
 
+**Windows only:** WaspRetro is only supported on Windows.
+
 Welcome to **WaspRetro** — a continuation of Simba with support for **WaspLib** and **SRL-T**.
 
 ## Get started
